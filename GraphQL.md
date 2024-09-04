@@ -1,2 +1,1 @@
 # WHAT IS  GraphQL?
-QDWQDQDWD
