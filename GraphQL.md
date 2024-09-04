@@ -1,1 +1,1 @@
-# WHAT IS  GraphQL?
+# What is  GraphQL?
