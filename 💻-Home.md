@@ -9,14 +9,14 @@
 5. [How Does GraphDB Work?](#how-does-graphdb-work)
 
 
-# •What Is GraphDB?
+# • What Is GraphDB?
 GraphDB는 데이터를 노드(node)와 엣지(edge)로 모델링하는 데이터베이스. 노드는 데이터의 개체를 나타내고, 엣지는 노드 간의 관계를 표현. 이 구조는 복잡한 관계를 직관적으로 표현할 수 있게 하여, 데이터 간의 관계를 쉽게 탐색하고 분석할 수 있도록 한다. 
 
 
 
 
 
-# •What Are the Benefits of Using GraphDB?
+# • What Are the Benefits of Using GraphDB?
 
 1. **유연한 데이터 분석**:
    - **원거리 연결 탐색**: GraphDB는 데이터의 원거리 연결을 효율적으로 탐색할 수 있다.
@@ -46,7 +46,7 @@ GraphDB는 데이터를 노드(node)와 엣지(edge)로 모델링하는 데이�
 
 
 
-# •GraphDB Characteristics
+# • GraphDB Characteristics
 
 
 - **간선(relation)도 속성을 가질 수 있음**  
@@ -76,7 +76,7 @@ GraphDB는 데이터를 노드(node)와 엣지(edge)로 모델링하는 데이�
 <img src="https://github.com/user-attachments/assets/3712752f-91ea-4ba9-a812-5d038bc6a7a8" alt="image" width="800" height="400" />
 
 
-# •RDBMS vs GraphDB
+# • RDBMS vs GraphDB
 
 **데이터 모델링 방식**
 
@@ -138,7 +138,7 @@ GraphDB는 데이터를 노드(node)와 엣지(edge)로 모델링하는 데이�
 
 
 
-# •How Does GraphDB Work?
+# • How Does GraphDB Work?
 
 1. **데이터 모델링**  
    - **노드와 엣지**: 데이터는 노드(개체)와 엣지(관계)로 표현된다. 노드는 개체를 나타내고, 엣지는 개체 간의 관계를 나타낸다.
