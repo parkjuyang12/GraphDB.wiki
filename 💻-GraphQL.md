@@ -6,7 +6,7 @@
 4. [How to Use GraphQL](#how-to-use-graphql)
 
 
-# [What Is GraphQL?](#what-is-graphql)
+# [• What Is GraphQL?](#what-is-graphql)
 
 GraphQL은 모든 데이터가 그래프 형태로 연결되어 있다고 보며 , server api를 통해 정보를 주고받기 위해 사용하는 데이터 쿼리 언어이다.웹 클라이언트가 서버로부터 데이터를 효율적으로 요청하고 받아오기 위해 설계된 쿼리 언어이다. GraphQL은 SQL과 유사한 쿼리 언어지만, SQL은 데이터베이스에서 데이터를 효율적으로 가져오는 것을 목적으로 하는 반면, GraphQL은 클라이언트가 필요한 데이터를 서버에서 정확하게 요청할 수 있도록 설계되었다.   
 **중요한 점은:
@@ -15,7 +15,7 @@ GraphQL은 데이터베이스가 아니라 데이터 쿼리 언어이다. GraphQ
 GraphQL의 역할
 GraphQL은 클라이언트가 필요한 데이터를 명확하게 요청할 수 있도록 돕는 API 계층이다. 클라이언트는 GraphQL 쿼리나 뮤테이션을 통해 필요한 데이터를 요청하고, 서버는 그 요청을 처리하여 클라이언트에 데이터를 반환한다. 그러나, 그 데이터를 어디서 가져오는지(데이터베이스, 파일, API 등)는 GraphQL의 범위가 아니다.
 
-# • Comparing GraphQL with REST API
+# [• Comparing GraphQL with REST API](#comparing-graphql-with-rest-api)
 
 - **SQL**: 데이터베이스 시스템에서 데이터를 효율적으로 조회하기 위한 쿼리 언어이다.
   ```sql
@@ -74,7 +74,7 @@ GraphQL은 클라이언트가 필요한 데이터를 명확하게 요청할 수 
 
 
 
-# • GraphQL Structure
+# [• GraphQL Structure](#graphql-structure)
 
 ### 1. 쿼리 (Query)
 **정의**: 데이터를 요청하는 기능이다. 클라이언트가 서버에서 어떤 데이터를 가져오고 싶은지를 정의한다.
@@ -204,7 +204,7 @@ const resolvers = {
 ```
 이 쿼리는 서버에서 정의된 모든 타입의 이름을 반환한다. 클라이언트는 이 정보를 사용하여 서버의 스키마를 이해하고 쿼리를 작성할 수 있다.
 
-# •How to Use GraphQL
+#[• How to Use GraphQL](#how-to-use-graphql)
 
 GraphQL을 사용하기 위해서는 `GraphQL 쿼리 언어`만으로는 부족합니다. GraphQL 쿼리 자체는 데이터 구조를 정의하고 요청 방식을 결정하지만, 이를 실제로 클라이언트와 서버에서 적용하려면 **Relay**나 **Apollo**와 같은 라이브러리를 사용해야 합니다.
 
