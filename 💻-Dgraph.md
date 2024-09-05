@@ -129,3 +129,94 @@ Dgraph는 다음과 같은 방식으로 아키텍처를 구성한다:
 
 
 ## 4. [How to Use Dgraph](#how-to-use-dgraph)
+
+#### 1. **Dgraph 설치**
+Dgraph는 여러 방법으로 설치할 수 있다. 다음은 Docker를 사용한 설치 방법이다:
+
+```bash
+docker run -d --name dgraph-alpha -p 7080:7080 -p 8080:8080 dgraph/dgraph:latest dgraph alpha --my=dgraph-alpha:7080 --zero=dgraph-zero:5080
+docker run -d --name dgraph-zero -p 5080:5080 dgraph/dgraph:latest dgraph zero
+```
+
+이 명령어는 Dgraph의 Alpha와 Zero 노드를 Docker 컨테이너로 실행한다.
+
+#### 2. **스키마 정의**
+Dgraph의 스키마는 데이터를 어떻게 저장할지 정의하는 것이다. GraphQL을 사용하여 스키마를 정의할 수 있다. 다음은 예시이다:
+
+```graphql
+type User {
+  id: ID!
+  name: String!
+  email: String!
+  posts: [Post]
+}
+
+type Post {
+  id: ID!
+  content: String!
+}
+```
+
+이 스키마는 `User`와 `Post` 타입을 정의하며, 각 타입의 필드와 관계를 명시한다.
+
+#### 3. **데이터 삽입**
+Dgraph에 데이터를 삽입하려면 GraphQL 뮤테이션을 사용할 수 있다. 다음은 사용자 데이터를 삽입하는 예시이다:
+
+```graphql
+mutation {
+  addUser(input: { name: "Alice", email: "alice@example.com" }) {
+    id
+    name
+    email
+  }
+}
+```
+
+이 뮤테이션은 `addUser` 리졸버를 호출하여 새로운 사용자를 데이터베이스에 추가한다.
+
+#### 4. **쿼리 작성**
+Dgraph에서 데이터를 조회하려면 GraphQL 쿼리를 사용한다. 다음은 사용자와 관련된 게시물을 조회하는 예시이다:
+
+```graphql
+{
+  user(id: "1") {
+    name
+    posts {
+      content
+    }
+  }
+}
+```
+
+이 쿼리는 `user` 리졸버를 호출하여 사용자와 해당 사용자의 게시물을 가져온다.
+
+#### 5. **데이터 업데이트**
+Dgraph의 데이터를 업데이트하려면 GraphQL 뮤테이션을 사용한다. 다음은 사용자 이메일을 업데이트하는 예시이다:
+
+```graphql
+mutation {
+  updateUser(id: "1", input: { email: "newemail@example.com" }) {
+    id
+    name
+    email
+  }
+}
+```
+
+이 뮤테이션은 `updateUser` 리졸버를 호출하여 사용자의 이메일을 수정한다.
+
+#### 6. **데이터 삭제**
+Dgraph에서 데이터를 삭제하려면 GraphQL 뮤테이션을 사용한다. 다음은 사용자를 삭제하는 예시이다:
+
+```graphql
+mutation {
+  deleteUser(id: "1") {
+    id
+  }
+}
+```
+
+이 뮤테이션은 `deleteUser` 리졸버를 호출하여 사용자를 삭제한다.
+
+#### 7. **Dgraph 관리 및 모니터링**
+Dgraph는 관리 및 모니터링을 위해 대시보드와 명령줄 도구를 제공한다. Dgraph Admin UI를 통해 클러스터 상태를 모니터링하고, 쿼리와 뮤테이션 성능을 분석할 수 있다. Admin UI는 기본적으로 `localhost:8000`에서 접근할 수 있다.
