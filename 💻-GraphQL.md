@@ -47,7 +47,7 @@ GraphQL은 모든 데이터가 그래프 형태로 연결되어 있다고 보며
 
 
 
-###  > GraphQL 과 REST API의 차이점
+###  GraphQL 과 REST API의 차이점
 
 **REST API:**
 - **다양한 Endpoint**: REST API는 URL, METHOD 등을 조합하여 다양한 Endpoint를 생성합니다. 각 Endpoint는 특정 데이터나 작업을 수행하도록 설계되어 있습니다.
@@ -73,7 +73,7 @@ GraphQL은 모든 데이터가 그래프 형태로 연결되어 있다고 보며
 
 ---
 
-# • GraphQL의 주요 구성 요소
+# • GraphQL Structure
 
 ### 1. 쿼리 (Query)
 **정의**: 데이터를 요청하는 기능이다. 클라이언트가 서버에서 어떤 데이터를 가져오고 싶은지를 정의한다.
