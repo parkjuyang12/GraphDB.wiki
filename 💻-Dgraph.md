@@ -77,8 +77,8 @@ Dgraph는 대규모 데이터베이스 환경에서 뛰어난 성능과 유연�
 
 
 ## 3. [Dgraph Architecture](#dgraph-architecture)
+
 #### 1. **Dgraph 구성 요소**
-![Dgraph Architecture](https://dgraph.io/images/architecture.svg)  
 *출처: [Dgraph 공식 웹사이트](https://dgraph.io)*
 
 - **Zero**: 클러스터의 메타데이터를 관리하고, 클러스터의 상태를 모니터링하며, 노드 추가 및 삭제를 조정하는 역할을 한다.
