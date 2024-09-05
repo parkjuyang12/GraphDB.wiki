@@ -204,7 +204,7 @@ const resolvers = {
 ```
 이 쿼리는 서버에서 정의된 모든 타입의 이름을 반환한다. 클라이언트는 이 정보를 사용하여 서버의 스키마를 이해하고 쿼리를 작성할 수 있다.
 
-#[• How to Use GraphQL](#how-to-use-graphql)
+# [• How to Use GraphQL](#how-to-use-graphql)
 
 GraphQL을 사용하기 위해서는 `GraphQL 쿼리 언어`만으로는 부족합니다. GraphQL 쿼리 자체는 데이터 구조를 정의하고 요청 방식을 결정하지만, 이를 실제로 클라이언트와 서버에서 적용하려면 **Relay**나 **Apollo**와 같은 라이브러리를 사용해야 합니다.
 
