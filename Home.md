@@ -8,34 +8,23 @@
 4. [How Does GraphDB Work?](#how-does-graphdb-work)
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # what-is-graphdb
+
+
+
+
+
+#what-are-the-benefits-of-using-graphdb
+
+
+
+
+
+#what-problem-does-graphdb-solve
+
+
+
+
+#how-does-graphdb-work
+
+
