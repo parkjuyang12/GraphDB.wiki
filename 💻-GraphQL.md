@@ -204,6 +204,204 @@ const resolvers = {
 ```
 이 쿼리는 서버에서 정의된 모든 타입의 이름을 반환한다. 클라이언트는 이 정보를 사용하여 서버의 스키마를 이해하고 쿼리를 작성할 수 있다.
 
+# •How to Use GraphQL
+
+GraphQL을 사용하기 위해서는 `GraphQL 쿼리 언어`만으로는 부족합니다. GraphQL 쿼리 자체는 데이터 구조를 정의하고 요청 방식을 결정하지만, 이를 실제로 클라이언트와 서버에서 적용하려면 **Relay**나 **Apollo**와 같은 라이브러리를 사용해야 합니다.
+
+Relay와 Apollo는 각각 **클라이언트와 서버 간의 데이터 요청, 전송, 관리**를 더 쉽게 처리할 수 있도록 돕습니다. 여기서는 각 라이브러리의 특징을 설명하면서, 실제 코드 예시와 함께 비교하겠습니다.
+
+---
+
+### 1. Relay
+
+**Relay**는 Facebook에서 만든 GraphQL 클라이언트 라이브러리로, **대규모 애플리케이션에서 효율적인 데이터 관리를 위해** 설계되었습니다.
+
+#### Relay 코드 예시
+
+- **GraphQL Schema**: 사용자와 게시물 관계를 정의
+
+```graphql
+type User {
+  id: ID!
+  name: String!
+  email: String!
+  posts: [Post]
+}
+
+type Post {
+  id: ID!
+  content: String!
+}
+```
+
+- **Relay Client Setup**: Relay 환경 설정을 통해 데이터 요청을 처리
+
+```js
+import {
+  Environment,
+  Network,
+  RecordSource,
+  Store,
+} from 'relay-runtime';
+
+function fetchQuery(operation, variables) {
+  return fetch('/graphql', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      query: operation.text,
+      variables,
+    }),
+  }).then(response => response.json());
+}
+
+const environment = new Environment({
+  network: Network.create(fetchQuery),
+  store: new Store(new RecordSource()),
+});
+```
+
+- **Relay Query Example**: 사용자의 정보를 가져오는 예시
+
+```js
+import { graphql, QueryRenderer } from 'react-relay';
+
+const UserQuery = graphql`
+  query UserQuery($id: ID!) {
+    user(id: $id) {
+      name
+      posts {
+        content
+      }
+    }
+  }
+`;
+
+function App() {
+  return (
+    <QueryRenderer
+      environment={environment}
+      query={UserQuery}
+      variables={{ id: '1' }}
+      render={({ error, props }) => {
+        if (error) {
+          return <div>Error!</div>;
+        }
+        if (!props) {
+          return <div>Loading...</div>;
+        }
+        return (
+          <div>
+            <h1>{props.user.name}</h1>
+            <ul>
+              {props.user.posts.map(post => (
+                <li key={post.id}>{post.content}</li>
+              ))}
+            </ul>
+          </div>
+        );
+      }}
+    />
+  );
+}
+```
+
+**설명**: Relay는 클라이언트에서 GraphQL 쿼리를 처리하기 위한 복잡한 설정이 필요합니다. 그럼에도 불구하고 데이터의 캐싱이나 효율적인 데이터 요청에 강력한 성능을 자랑합니다.
+
+---
+
+### 2. Apollo
+
+**Apollo**는 Relay보다 상대적으로 **사용이 쉽고** 유연하며, 소규모부터 대규모까지 다양한 애플리케이션에서 널리 사용됩니다.
+
+#### Apollo 코드 예시
+
+- **Apollo Client Setup**: Apollo에서 GraphQL 요청을 처리하는 기본 설정
+
+```js
+import { ApolloClient, InMemoryCache } from '@apollo/client';
+
+const client = new ApolloClient({
+  uri: 'https://example.com/graphql',
+  cache: new InMemoryCache(),
+});
+```
+
+- **GraphQL Query Example**: 사용자의 정보와 게시물을 요청
+
+```graphql
+query GetUser($id: ID!) {
+  user(id: $id) {
+    name
+    posts {
+      content
+    }
+  }
+}
+```
+
+- **Apollo Query Example**: 쿼리를 실행하여 데이터를 가져오는 방법
+
+```js
+import { gql, useQuery } from '@apollo/client';
+
+const GET_USER = gql`
+  query GetUser($id: ID!) {
+    user(id: $id) {
+      name
+      posts {
+        content
+      }
+    }
+  }
+`;
+
+function App() {
+  const { loading, error, data } = useQuery(GET_USER, {
+    variables: { id: '1' },
+  });
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error.message}</p>;
+
+  return (
+    <div>
+      <h1>{data.user.name}</h1>
+      <ul>
+        {data.user.posts.map((post) => (
+          <li key={post.id}>{post.content}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+```
+
+**설명**: Apollo는 상대적으로 설정이 간단하고, 사용법이 직관적입니다. 캐싱을 기본으로 제공하며, 다양한 플러그인을 통해 확장성과 실시간 기능을 추가할 수 있습니다.
+
+---
+
+### Relay vs Apollo 비교
+
+| **특징**         | **Relay**                                   | **Apollo**                              |
+|------------------|---------------------------------------------|-----------------------------------------|
+| **설치 및 설정** | 복잡하고 고급 사용자를 위한 최적화           | 간단하고 유연한 설정                    |
+| **사용 난이도**  | 사용하기 어렵고, 설정도 복잡                 | 상대적으로 사용이 쉬움                  |
+| **캐싱 기능**    | 강력한 데이터 캐싱 제공                      | 기본적인 캐싱 제공                      |
+| **실시간 지원**  | 웹소켓 기반의 실시간 지원 가능               | 실시간 데이터 전송 및 관리 쉽게 지원    |
+| **커뮤니티 및 지원** | 제한적인 커뮤니티 (주로 Facebook 중심)        | 활발한 커뮤니티와 다양한 확장 도구 지원 |
+
+---
+
+### 결론
+
+1. **Relay**는 복잡한 애플리케이션에서 강력한 성능과 데이터 관리 기능을 제공합니다. 하지만 설정이 복잡하고 처음 사용하는 사람들에게는 진입 장벽이 높습니다.
+2. **Apollo**는 간단한 설정으로 시작할 수 있고, 확장성과 유연성이 높아 다양한 프로젝트에 적합합니다.
+
+실제로 프로젝트에서 GraphQL을 적용할 때는 애플리케이션의 복잡성에 따라 **Relay**와 **Apollo** 중 하나를 선택하여 사용하면 됩니다. **작고 간단한 프로젝트**는 **Apollo**로 쉽게 시작할 수 있고, **복잡한 데이터 흐름과 성능 최적화**가 필요한 경우 **Relay**를 고려할 수 있습니다.
+
 
 
 
