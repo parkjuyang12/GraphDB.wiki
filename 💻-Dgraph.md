@@ -20,9 +20,7 @@ Dgraph는 분산형 그래프 데이터베이스로, 대규모 데이터셋을 �
 
 Dgraph는 대규모 데이터베이스 환경에서 뛰어난 성능과 유연성을 제공하며, 특히 그래프 데이터 모델을 필요로 하는 어플리케이션에서 유용하다.
 
-Dgraph와 전통적인 데이터베이스를 비교하여 가독성 높은 형식으로 정리했습니다:
 
----
 
 ## 2. [Comparing Dgraph with Traditional Databases](#comparing-dgraph-with-traditional-databases)
 
