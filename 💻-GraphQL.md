@@ -6,11 +6,11 @@
 4. [How to Use GraphQL](#how-to-use-graphql)
 
 
-# •What Is GraphQL?
+# • What Is GraphQL?
 
 GraphQL은 모든 데이터가 그래프 형태로 연결되어 있다고 보며 , server api를 통해 정보를 주고받기 위해 사용하는 데이터 쿼리 언어이다.웹 클라이언트가 서버로부터 데이터를 효율적으로 요청하고 받아오기 위해 설계된 쿼리 언어이다. GraphQL은 SQL과 유사한 쿼리 언어지만, SQL은 데이터베이스에서 데이터를 효율적으로 가져오는 것을 목적으로 하는 반면, GraphQL은 클라이언트가 필요한 데이터를 서버에서 정확하게 요청할 수 있도록 설계되었다.
 
-# •Comparing GraphQL with REST API
+# • Comparing GraphQL with REST API
 
 - **SQL**: 데이터베이스 시스템에서 데이터를 효율적으로 조회하기 위한 쿼리 언어이다.
   ```sql
@@ -50,7 +50,7 @@ GraphQL은 모든 데이터가 그래프 형태로 연결되어 있다고 보며
 
 ---
 
-### GraphQL 과 REST API의 차이점
+### • GraphQL 과 REST API의 차이점
 
 **REST API:**
 - **다양한 Endpoint**: REST API는 URL, METHOD 등을 조합하여 다양한 Endpoint를 생성합니다. 각 Endpoint는 특정 데이터나 작업을 수행하도록 설계되어 있습니다.
