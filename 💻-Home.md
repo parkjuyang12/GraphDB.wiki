@@ -46,7 +46,7 @@ GraphDB는 데이터를 노드(node)와 엣지(edge)로 모델링하는 데이�
 
 
 
-# • GraphDB Characteristics
+# [3.GraphDB Characteristics](#graphdb-characteristics)
 
 
 - **간선(relation)도 속성을 가질 수 있음**  
@@ -76,7 +76,7 @@ GraphDB는 데이터를 노드(node)와 엣지(edge)로 모델링하는 데이�
 <img src="https://github.com/user-attachments/assets/3712752f-91ea-4ba9-a812-5d038bc6a7a8" alt="image" width="800" height="400" />
 
 
-# • RDBMS vs GraphDB
+# [4.RDBMS vs GraphDB](#rdbms-vs-graphdb)
 
 **데이터 모델링 방식**
 
@@ -138,7 +138,7 @@ GraphDB는 데이터를 노드(node)와 엣지(edge)로 모델링하는 데이�
 
 
 
-# • How Does GraphDB Work?
+# [5.How Does GraphDB Work?](#how-does-graphdb-work)
 
 1. **데이터 모델링**  
    - **노드와 엣지**: 데이터는 노드(개체)와 엣지(관계)로 표현된다. 노드는 개체를 나타내고, 엣지는 개체 간의 관계를 나타낸다.
