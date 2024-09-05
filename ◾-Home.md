@@ -4,7 +4,7 @@
 
 1. [What Is GraphDB?](#What-Is-GraphDB?)
 2. [What Are the Benefits of Using GraphDB?](#What-Are-the-Benefits-of-Using-GraphDB?)
-3. [What Problem Does GraphDB Solve?](#What-Problem-Does-GraphDB-Solve?)
+3. [GraphDB Characteristics](#GraphDB-Characteristics)
 4. [How Does GraphDB Work?](#How-Does-GraphDB-Work?)
 
 
@@ -43,7 +43,17 @@ GraphDB는 데이터를 노드(node)와 엣지(edge)로 모델링하는 데이�
 
 
 
-# What Problem Does GraphDB Solve?
+
+# GraphDB Characteristics
+
+- **간선의 속성**: GraphDB에서는 간선(관계)도 속성을 가질 수 있다. 이는 관계의 세부 정보를 저장하고 분석하는 데 유용하다.
+  
+- **정점의 라벨링**: 라벨을 통해 정점을 분류할 수 있다. 이를 통해 데이터의 구조를 명확히 하고, 정점을 효율적으로 관리할 수 있다.
+
+- **쿼리 성능 향상**: 전통적인 관계형 데이터베이스(RDB)와 달리, GraphDB는 조인 연산을 사용하지 않고 간선을 통해 직접 탐색을 수행한다. 이로 인해 쿼리 속도가 대폭 향상된다.
+
+- **초기 정점 탐색**: 초기 정점 탐색은 인덱스를 사용하여 수행된다. 이후 탐색은 간선을 통해 이루어진다. 이는 검색 성능을 최적화하는 방법이다.
+
 
 
 
