@@ -69,77 +69,129 @@ GraphQL은 모든 데이터가 그래프 형태로 연결되어 있다고 보며
 
 ---
 
-# GraphQL의 구조
+확실히 이해하기 쉽게 각 개념을 설명해드릴게요.
 
-#### 쿼리와 뮤테이션
-쿼리와 뮤테이션은 GraphQL에서 데이터를 요청하거나 수정하는 두 가지 주요 기능이다. 쿼리는 데이터를 읽는 데 사용되며, 뮤테이션은 데이터를 변경하는 데 사용된다. 두 기능 모두 요청과 응답의 구조가 직관적이다.
+---
 
-**쿼리 예시:**
+# GraphQL의 주요 구성 요소
+
+### 1. 쿼리 (Query)
+**정의**: 데이터를 요청하는 기능이다. 클라이언트가 서버에서 어떤 데이터를 가져오고 싶은지를 정의한다.
+
+**용도**: 데이터를 읽어오는 데 사용된다. 예를 들어, 사용자 정보나 상품 목록을 가져올 때 쿼리를 사용한다.
+
+**예시**:
 ```graphql
 {
-  human(id: "1000") {
-    name
-    height
+  book(id: "1") {
+    title
+    author
   }
 }
 ```
-**응답 예시:**
+이 쿼리는 `id`가 "1"인 책의 `title`과 `author`를 요청한다.
+
+**응답 예시**:
 ```json
 {
   "data": {
-    "human": {
-      "name": "Luke Skywalker",
-      "height": "1.72m"
+    "book": {
+      "title": "The Great Gatsby",
+      "author": "F. Scott Fitzgerald"
     }
   }
 }
 ```
-이 예시에서 쿼리는 `human` 타입의 `name`과 `height` 필드를 요청하고, 응답은 요청한 필드의 값을 포함한다.
+응답은 요청한 데이터, 즉 책의 제목과 저자를 포함한다.
 
-#### 스키마와 타입
-GraphQL 스키마는 데이터의 구조를 정의한다. 이는 데이터베이스의 스키마와 유사하지만, C/C++의 헤더 파일 작성과 비슷하다.
+### 2. 뮤테이션 (Mutation)
+**정의**: 데이터를 수정하는 기능이다. 클라이언트가 서버에 데이터를 생성, 업데이트, 삭제하는 작업을 요청한다.
 
-**스키마 예시:**
+**용도**: 데이터의 상태를 변경하는 데 사용된다. 예를 들어, 새 사용자 등록이나 기존 사용자 정보 업데이트 시 뮤테이션을 사용한다.
+
+**예시**:
 ```graphql
-type Character {
-  name: String!
-  appearsIn: [Episode!]!
+mutation {
+  addBook(input: { title: "1984", author: "George Orwell" }) {
+    title
+    author
+  }
 }
 ```
-여기서 `Character`는 오브젝트 타입이며, `name`과 `appearsIn`은 필드이다. `String`은 문자열 타입을, `Episode`는 다른 타입을 의미하며, 느낌표(`!`)는 필수 값을 의미하고, 대괄호(`[ ]`)는 배열을 의미한다.
+이 뮤테이션은 새로운 책을 추가하고, 추가된 책의 `title`과 `author`를 반환한다.
 
-#### 리졸버
-리졸버는 GraphQL 쿼리의 각 필드를 처리하는 함수이다. 데이터베이스 쿼리와 같은 실제 데이터를 가져오는 작업을 구현한다.
+**응답 예시**:
+```json
+{
+  "data": {
+    "addBook": {
+      "title": "1984",
+      "author": "George Orwell"
+    }
+  }
+}
+```
+응답은 새로 추가된 책의 제목과 저자를 포함한다.
 
-**리졸버 예시:**
+### 3. 스키마 (Schema)
+**정의**: 데이터의 구조와 관계를 정의하는 것이다. GraphQL API에서 사용할 수 있는 타입과 필드를 정의한다.
+
+**용도**: GraphQL 서버가 지원하는 데이터의 구조를 명확히 하고, 쿼리와 뮤테이션이 어떤 데이터를 처리할 수 있는지 설명한다.
+
+**예시**:
+```graphql
+type Book {
+  title: String!
+  author: String!
+}
+
+type Query {
+  book(id: ID!): Book
+}
+
+type Mutation {
+  addBook(input: BookInput!): Book
+}
+
+input BookInput {
+  title: String!
+  author: String!
+}
+```
+여기서 `Book` 타입은 책의 `title`과 `author`를 정의한다. `Query` 타입은 `book` 쿼리를 정의하고, `Mutation` 타입은 `addBook` 뮤테이션을 정의한다. `BookInput`은 책 추가 시 필요한 입력 데이터를 정의한다.
+
+### 4. 리졸버 (Resolver)
+**정의**: 쿼리와 뮤테이션의 각 필드를 처리하는 함수이다. 실제 데이터를 가져오는 작업을 수행한다.
+
+**용도**: 요청된 데이터를 실제로 처리하고 반환한다. 데이터베이스에서 정보를 조회하거나 외부 API와 통신할 때 사용된다.
+
+**예시**:
 ```javascript
 const resolvers = {
   Query: {
-    paymentsByUser: async (parent, { userId }, context, info) => {
-      const limit = await Limit.findOne({ where: { UserId: userId } });
-      const payments = await Payment.findAll({ where: { LimitId: limit.id } });
-      return payments;
+    book: async (parent, { id }, context, info) => {
+      // 데이터베이스에서 책을 조회
+      const book = await database.findBookById(id);
+      return book;
     },
   },
-  Payment: {
-    limit: async (payment, args, context, info) => {
-      return await Limit.findOne({ where: { id: payment.LimitId } });
+  Mutation: {
+    addBook: async (parent, { input }, context, info) => {
+      // 데이터베이스에 책을 추가
+      const newBook = await database.addBook(input);
+      return newBook;
     },
   },
 };
 ```
-이 예시에서 `paymentsByUser` 리졸버는 `userId`를 인자로 받아, 해당 사용자와 관련된 결제 정보를 반환한다. `limit` 리졸버는 `Payment` 타입의 `limit` 필드를 처리하여 관련된 제한 정보를 반환한다.
+여기서 `book` 리졸버는 `id`에 해당하는 책을 데이터베이스에서 조회하고, `addBook` 리졸버는 새로운 책을 데이터베이스에 추가한다.
 
-리졸버는 다음 네 가지 인자를 받는다:
-1. `parent`: 부모 리졸버가 반환한 객체.
-2. `args`: 쿼리에서 입력으로 제공된 인자.
-3. `context`: 모든 리졸버에 전달되는 공통 데이터.
-4. `info`: 쿼리의 필드 정보와 스키마 정보를 포함.
+### 5. 인트로스펙션 (Introspection)
+**정의**: 서버에서 정의된 스키마 정보를 클라이언트에 제공하는 기능이다.
 
-#### 인트로스펙션
-GraphQL의 인트로스펙션 기능은 서버에서 정의된 스키마의 실시간 정보를 클라이언트에 제공한다. 이를 통해 클라이언트는 별도의 API 명세서 없이 서버의 스키마를 실시간으로 확인하고 쿼리를 작성할 수 있다.
+**용도**: 클라이언트가 서버의 스키마를 실시간으로 조회하고 쿼리를 작성하는 데 도움을 준다.
 
-**인트로스펙션 쿼리 예시:**
+**예시**:
 ```graphql
 {
   __schema {
@@ -149,15 +201,11 @@ GraphQL의 인트로스펙션 기능은 서버에서 정의된 스키마의 실�
   }
 }
 ```
-이 쿼리는 서버에서 정의된 모든 타입의 이름을 반환한다. `__schema`와 `types` 필드는 GraphQL의 인트로스펙션 시스템에서 제공하는 특별한 필드이다.
+이 쿼리는 서버에서 정의된 모든 타입의 이름을 반환한다. 클라이언트는 이 정보를 사용하여 서버의 스키마를 이해하고 쿼리를 작성할 수 있다.
 
+---
 
-#### GraphQL 라이브러리
-GraphQL은 다양한 라이브러리를 통해 구현된다. 주요 라이브러리로는 Relay와 Apollo가 있다.
-
-- **Relay**: Facebook이 개발한 GraphQL 클라이언트 라이브러리이다. 다만, 사용하기 다소 복잡할 수 있다.
-- **Apollo**: 사용하기 쉬운 GraphQL 클라이언트 및 서버 라이브러리로, 개발자들 사이에서 널리 사용된다.
-
+이제 각 개념의 정의와 용도, 예시를 포함하여 GraphQL의 주요 구성 요소를 쉽게 이해할 수 있을 것이다. 추가적인 질문이 있으면 언제든지 도와드리겠다!
 
 
 
