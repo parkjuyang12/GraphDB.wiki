@@ -222,7 +222,7 @@ mutation {
 #### 7. **Dgraph 관리 및 모니터링**
 Dgraph는 관리 및 모니터링을 위해 대시보드와 명령줄 도구를 제공한다. Dgraph Admin UI를 통해 클러스터 상태를 모니터링하고, 쿼리와 뮤테이션 성능을 분석할 수 있다. Admin UI는 기본적으로 `localhost:8000`에서 접근할 수 있다.
 
-### 5.  Dgraph와 GraphQL의 통합: 도구와 역할 정리
+## 5. [Dgraph와 GraphQL의 통합: 도구와 역할 정리](#dgraph와-graphql의-통합-도구와-역할-정리)
 
 #### **GraphQL과 Dgraph, Apollo, Relay의 역할**
 
