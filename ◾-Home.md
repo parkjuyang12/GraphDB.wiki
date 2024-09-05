@@ -129,7 +129,8 @@ GraphDB는 데이터를 노드(node)와 엣지(edge)로 모델링하는 데이�
   - **장점**: 간선에 속성 추가 가능, 관계 분석이 정교함  
 
                             
-![image](https://github.com/user-attachments/assets/8c8b5046-faa3-4934-8a02-61bdc3df0817)
+<img src="https://github.com/user-attachments/assets/8c8b5046-faa3-4934-8a02-61bdc3df0817" alt="image" width="800" />
+
 
 
 
