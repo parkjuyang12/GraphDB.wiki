@@ -138,7 +138,7 @@ GraphDB는 데이터를 노드(node)와 엣지(edge)로 모델링하는 데이�
 
 
 
-# How Does GraphDB Work?
+# •How Does GraphDB Work?
 
 1. **데이터 모델링**  
    - **노드와 엣지**: 데이터는 노드(개체)와 엣지(관계)로 표현된다. 노드는 개체를 나타내고, 엣지는 개체 간의 관계를 나타낸다.
@@ -173,7 +173,7 @@ GraphDB는 데이터를 노드(node)와 엣지(edge)로 모델링하는 데이�
      - **예시**: 고객의 구매 패턴과 선호도를 분석하여 마케팅 전략을 개선할 수 있다.
 
 
-![GraphDB Working Example](https://www.example.com/graphdb-working-example.png)
+![image](https://github.com/user-attachments/assets/7490e867-656d-4a72-a095-4e7931b603dc)
 
 
 
