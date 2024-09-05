@@ -14,7 +14,7 @@
 
 
 
-# What Are the Benefits of Using GraphDB?
+# ## What Are the Benefits of Using GraphDB?
 
 
 
