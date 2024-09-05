@@ -21,7 +21,3 @@ Dgraph는 대규모 데이터베이스 환경에서 뛰어난 성능과 유연�
 ## 3. [Dgraph Architecture](#dgraph-architecture)
 
 ## 4. [How to Use Dgraph](#how-to-use-dgraph)
-
----
-
-위 내용을 사용하여 위키 페이지를 작성하면, Dgraph에 대한 정보가 명확하고 간결하게 정리될 것입니다. 추가적으로 수정이 필요하거나 다른 도움이 필요하시면 언제든지 말씀해 주세요!
