@@ -41,4 +41,7 @@ GraphQL은 모든 데이터가 그래프 형태로 연결되어 있다고 보며
 
 GraphQL은 모든 데이터가 그래프 형태로 연결되어 있다고 보고, 서버 API를 통해 정보를 주고받기 위해 사용되는 데이터 쿼리 언어이다.
 
+![image](https://github.com/user-attachments/assets/d6532c3f-30c3-49d7-8358-903f20fbf768)
+
+
 
