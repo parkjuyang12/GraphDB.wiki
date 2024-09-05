@@ -71,7 +71,8 @@ GraphDB는 데이터를 노드(node)와 엣지(edge)로 모델링하는 데이�
 
 
 
-![image](https://github.com/user-attachments/assets/3712752f-91ea-4ba9-a812-5d038bc6a7a8)
+<img src="https://github.com/user-attachments/assets/3712752f-91ea-4ba9-a812-5d038bc6a7a8" alt="image" width="800" height="400" />
+
 
 
 
