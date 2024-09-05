@@ -5,7 +5,8 @@
 1. [What Is GraphDB?](#What-Is-GraphDB?)
 2. [What Are the Benefits of Using GraphDB?](#What-Are-the-Benefits-of-Using-GraphDB?)
 3. [GraphDB Characteristics](#GraphDB-Characteristics)
-4. [How Does GraphDB Work?](#How-Does-GraphDB-Work?)
+4. [RDBMS vs GraphDB](#RDBMS-vs-GraphDB)
+5. [How Does GraphDB Work?](#How-Does-GraphDB-Work?)
 
 
 # What Is GraphDB?
@@ -75,7 +76,7 @@ GraphDB는 데이터를 노드(node)와 엣지(edge)로 모델링하는 데이�
 <img src="https://github.com/user-attachments/assets/3712752f-91ea-4ba9-a812-5d038bc6a7a8" alt="image" width="800" height="400" />
 
 
-###  RDBMS vs GraphDB
+#  RDBMS vs GraphDB
 
 #### **데이터 모델링 방식**
 
