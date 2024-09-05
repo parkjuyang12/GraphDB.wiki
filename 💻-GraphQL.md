@@ -47,7 +47,7 @@ GraphQL은 모든 데이터가 그래프 형태로 연결되어 있다고 보며
 
 
 
-### • GraphQL 과 REST API의 차이점
+###  > GraphQL 과 REST API의 차이점
 
 **REST API:**
 - **다양한 Endpoint**: REST API는 URL, METHOD 등을 조합하여 다양한 Endpoint를 생성합니다. 각 Endpoint는 특정 데이터나 작업을 수행하도록 설계되어 있습니다.
