@@ -14,17 +14,17 @@
 
 
 
-#what-are-the-benefits-of-using-graphdb
+# what-are-the-benefits-of-using-graphdb
 
 
 
 
 
-#what-problem-does-graphdb-solve
+# what-problem-does-graphdb-solve
 
 
 
 
-#how-does-graphdb-work
+# how-does-graphdb-work
 
 
