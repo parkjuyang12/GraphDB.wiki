@@ -151,12 +151,6 @@ GraphQL의 인트로스펙션 기능은 서버에서 정의된 스키마의 실�
 ```
 이 쿼리는 서버에서 정의된 모든 타입의 이름을 반환한다. `__schema`와 `types` 필드는 GraphQL의 인트로스펙션 시스템에서 제공하는 특별한 필드이다.
 
-**인트로스펙션 IDE 예시:**
-많은 GraphQL 서버 라이브러리(예: Apollo Server)에는 인트로스펙션을 위한 웹 IDE가 포함되어 있다. 이 도구를 사용하면, 서버의 스키마를 시각적으로 탐색하고 쿼리를 작성할 수 있다. 아래는 Apollo Server의 GraphQL Playground 예시 화면이다.
-
-![Apollo Server GraphQL Playground](https://www.apollographql.com/docs/apollo-server/mocking/)
-
-이 화면에서는 클라이언트가 실시간으로 쿼리를 작성하고, 서버의 스키마를 탐색할 수 있다.
 
 #### GraphQL 라이브러리
 GraphQL은 다양한 라이브러리를 통해 구현된다. 주요 라이브러리로는 Relay와 Apollo가 있다.
