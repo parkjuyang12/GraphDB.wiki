@@ -18,7 +18,7 @@ GraphDB는 데이터를 노드(node)와 엣지(edge)로 모델링하는 데이�
 
 
 
-What Are the Benefits of Using GraphDB?
+# What Are the Benefits of Using GraphDB?
 1.유연한 데이터 분석:
    *원거리 연결 탐색: GraphDB는 데이터의 원거리 연결을 효율적으로 탐색할 수 있다.
    *관계 강도 분석: 관계의 강도나 품질을 기준으로 데이터를 분석할 수 있다.
