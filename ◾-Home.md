@@ -2,11 +2,11 @@
 <img src="https://github.com/user-attachments/assets/5f34f3b0-0616-4ffa-b0af-befd9df6bf8a" alt="image" width="600" height="300"/>
 
 
-1. [What Is GraphDB?](#What-Is-GraphDB?)
-2. [What Are the Benefits of Using GraphDB?](#What-Are-the-Benefits-of-Using-GraphDB?)
-3. [GraphDB Characteristics](#GraphDB-Characteristics)
-4. [RDBMS vs GraphDB](#RDBMS-vs-GraphDB)
-5. [How Does GraphDB Work?](#How-Does-GraphDB-Work?)
+1. [What Is GraphDB?](#•What-Is-GraphDB?)
+2. [What Are the Benefits of Using GraphDB?](#•What-Are-the-Benefits-of-Using-GraphDB?)
+3. [GraphDB Characteristics](#•GraphDB-Characteristics)
+4. [RDBMS vs GraphDB](#•RDBMS-vs-GraphDB)
+5. [How Does GraphDB Work?](#•How-Does-GraphDB-Work?)
 
 
 # •What Is GraphDB?
@@ -16,7 +16,7 @@ GraphDB는 데이터를 노드(node)와 엣지(edge)로 모델링하는 데이�
 
 
 
-# What Are the Benefits of Using GraphDB?
+# •What Are the Benefits of Using GraphDB?
 
 1. **유연한 데이터 분석**:
    - **원거리 연결 탐색**: GraphDB는 데이터의 원거리 연결을 효율적으로 탐색할 수 있다.
@@ -46,7 +46,7 @@ GraphDB는 데이터를 노드(node)와 엣지(edge)로 모델링하는 데이�
 
 
 
-# GraphDB Characteristics
+# •GraphDB Characteristics
 
 
 - **간선(relation)도 속성을 가질 수 있음**  
@@ -76,7 +76,7 @@ GraphDB는 데이터를 노드(node)와 엣지(edge)로 모델링하는 데이�
 <img src="https://github.com/user-attachments/assets/3712752f-91ea-4ba9-a812-5d038bc6a7a8" alt="image" width="800" height="400" />
 
 
-#  RDBMS vs GraphDB
+# •RDBMS vs GraphDB
 
 #### **데이터 모델링 방식**
 
