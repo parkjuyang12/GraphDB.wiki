@@ -46,9 +46,24 @@ GraphQL은 모든 데이터가 그래프 형태로 연결되어 있다고 보며
 7. **Schema 유효성 검사**: GraphQL 라이브러리가 조회 대상 schema가 유효한지 검사한다.
 
 
-**GraphQL 과 REST API의 차이점**   
+아래는 GraphQL과 REST API의 차이점을 강조하는 내용입니다:
 
-**REST API는 URL, METHOD등을 조합하기 때문에 다양한 Endpoint가 존재 합니다. 반면, gql은 단 하나의 Endpoint가 존재 한다. 또한, gql API에서는 불러오는 데이터의 종류를 쿼리 조합을 통해서 결정 한다. 예를 들면, REST API에서는 각 Endpoint마다 데이터베이스 SQL 쿼리가 달라지는 반면, gql API는 gql 스키마의 타입마다 데이터베이스 SQL 쿼리가 달라진다.**
+---
+
+### GraphQL 과 REST API의 차이점
+
+**REST API:**
+- **다양한 Endpoint**: REST API는 URL, METHOD 등을 조합하여 다양한 Endpoint를 생성합니다. 각 Endpoint는 특정 데이터나 작업을 수행하도록 설계되어 있습니다.
+- **SQL 쿼리**: 각 Endpoint는 특정 SQL 쿼리와 연결되어 있으며, 데이터 요청 시 다양한 SQL 쿼리를 사용합니다.
+
+**GraphQL:**
+- **단일 Endpoint**: GraphQL은 단 하나의 Endpoint만을 사용하여 모든 데이터 요청을 처리합니다. 클라이언트는 단일 Endpoint를 통해 다양한 데이터 요청을 수행할 수 있습니다.
+- **쿼리 조합**: GraphQL API에서는 데이터의 종류와 형태를 쿼리 조합을 통해 결정합니다. 클라이언트는 필요한 데이터만을 명확히 요청할 수 있으며, 데이터 요청은 GraphQL 쿼리의 형태로 정의됩니다.
+- **쿼리와 스키마**: REST API와 달리, GraphQL API는 GraphQL 스키마의 타입에 따라 데이터베이스 SQL 쿼리가 달라집니다. 이는 GraphQL이 보다 유연하고 세밀한 데이터 요청을 가능하게 합니다.
+
+--- 
+
+이 내용으로 문서를 업데이트하면 좋을 것 같습니다!
 
 ![image](https://github.com/user-attachments/assets/5b655d60-52a7-48f4-b3ab-82e11654688b)
 
