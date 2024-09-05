@@ -72,7 +72,7 @@ GraphDB는 데이터를 노드(node)와 엣지(edge)로 모델링하는 데이�
 - **동적 스키마 지원**  
   데이터 모델이 변경될 때 스키마를 동적으로 조정할 수 있다. 새로운 관계나 속성을 쉽게 추가할 수 있다.
 
-이 특징들은 GraphDB가 복잡한 데이터 관계를 효과적으로 모델링하고 탐색하는 데 강력한 도구가 되도록 한다.
+사진 참고
 
 <img src="https://github.com/user-attachments/assets/3712752f-91ea-4ba9-a812-5d038bc6a7a8" alt="image" width="800" height="400" />
 
