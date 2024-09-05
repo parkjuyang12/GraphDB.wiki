@@ -15,7 +15,7 @@ GraphQL은 데이터베이스가 아니라 데이터 쿼리 언어이다. GraphQ
 GraphQL의 역할
 GraphQL은 클라이언트가 필요한 데이터를 명확하게 요청할 수 있도록 돕는 API 계층이다. 클라이언트는 GraphQL 쿼리나 뮤테이션을 통해 필요한 데이터를 요청하고, 서버는 그 요청을 처리하여 클라이언트에 데이터를 반환한다. 그러나, 그 데이터를 어디서 가져오는지(데이터베이스, 파일, API 등)는 GraphQL의 범위가 아니다.
 
-# • Comparing GraphQL with REST API
+## • Comparing GraphQL with REST API
 
 - **SQL**: 데이터베이스 시스템에서 데이터를 효율적으로 조회하기 위한 쿼리 언어이다.
   ```sql
