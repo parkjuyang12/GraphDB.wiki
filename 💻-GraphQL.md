@@ -12,12 +12,12 @@ GraphQL은 모든 데이터가 그래프 형태로 연결되어 있다고 보며
 
 * Comparing GraphQL with REST API
 
-- SQL: 데이터베이스 시스템에서 데이터를 효율적으로 조회하기 위한 쿼리 언어이다.
+- **SQL**: 데이터베이스 시스템에서 데이터를 효율적으로 조회하기 위한 쿼리 언어이다.
   ```sql
   SELECT plot_id, species_id, sex, weight, ROUND(weight / 1000.0, 2) FROM surveys;
   ```
 
-- GraphQL: 클라이언트가 서버에 필요한 데이터를 요청할 때 사용하는 쿼리 언어이다.
+- **GraphQL**: 클라이언트가 서버에 필요한 데이터를 요청할 때 사용하는 쿼리 언어이다.
   ```graphql
   {
     hero {
