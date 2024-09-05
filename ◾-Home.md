@@ -74,9 +74,6 @@ GraphDB는 데이터를 노드(node)와 엣지(edge)로 모델링하는 데이�
 
 <img src="https://github.com/user-attachments/assets/3712752f-91ea-4ba9-a812-5d038bc6a7a8" alt="image" width="800" height="400" />
 
-내용을 시각적으로 더 눈에 띄게 정리해드리겠다. 아래는 비교 내용이 강조된 형식이다:
-
----
 
 ###  RDBMS vs GraphDB
 
@@ -130,10 +127,8 @@ GraphDB는 데이터를 노드(node)와 엣지(edge)로 모델링하는 데이�
 - **GraphDB**  
   - **장점**: 간선에 속성 추가 가능, 관계 분석이 정교함  
 
----
-
-이 형식으로 내용이 구분되어 시각적으로 더 명확하게 전달될 수 있다..
                             
+![image](https://github.com/user-attachments/assets/8c8b5046-faa3-4934-8a02-61bdc3df0817)
 
 
 
