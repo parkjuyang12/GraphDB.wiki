@@ -177,8 +177,8 @@ GraphDB는 데이터를 노드(node)와 엣지(edge)로 모델링하는 데이�
 ![image](https://github.com/user-attachments/assets/7490e867-656d-4a72-a095-4e7931b603dc)
 
 
+## 저작권 및 라이센스
 
- -작성자: DataStreams 소속 박주양   
- -이 문서는 DataStreams의 소속 유급으로 작성하였으며, 무단 복제 및 배포를 금지합니다.
-
+**작성자**: DataStreams 소속 박주양
+**무단복사 금지**: 이 문서는 DataStreams 소속 유급으로 작성하였으며, 무단 복제 및 배포를 금지합니다. 
 
