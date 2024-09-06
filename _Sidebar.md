@@ -56,7 +56,7 @@
   5. [저작권 및 라이센스](https://github.com/parkjuyang12/GraphDB/wiki/Copyright-and-License)
 
 * [💻 Neo4j](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Neo4j)
-  1. [What is Neo4j?](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Neo4j/What-is-Neo4j)
+  1. [What is Neo4j?](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Neo4j/#What-is-Neo4j)
   2. [Comparing Neo4j with Traditional Databases](https://github.com/parkjuyang12/GraphDB/wiki/Comparing-Neo4j-with-Traditional-Databases)
      - [요약 표](https://github.com/parkjuyang12/GraphDB/wiki/Summary-Table)
   3. [How to Use Cypher to Create Nodes and Relationships](https://github.com/parkjuyang12/GraphDB/wiki/How-to-Use-Cypher)
