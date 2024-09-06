@@ -59,5 +59,175 @@ Neo4j는 그래프 데이터베이스로, 전통적인 관계형 데이터베이
 ---
 ## 3. [How to Use Cypher to Create Nodes and Relationships](#how-to-use-cypher-to-create-nodes-and-relationships)
 
+Cypher는 Neo4j에서 사용되는 쿼리 언어로, SQL과 비슷한 구문을 사용하지만 그래프 데이터를 처리하는 데 최적화되어 있다. 여기서는 Cypher를 사용해 노드(Node)와 관계(Relationship)를 생성하는 방법을 설명한다. 아래의 정보는 Neo4j 공식 사이트에서 제공된 내용을 기반으로 한다.
+
+---
+
+### 1. **노드(Node) 생성**
+
+노드는 그래프 데이터베이스에서 객체를 표현하며, 사람, 장소, 사물 등을 나타낼 수 있다. 노드는 태그처럼 특정 카테고리를 나타내는 레이블을 가질 수 있으며, 속성(Property)도 가질 수 있다.
+
+**기본 구문**:
+```cypher
+CREATE (n:Label {property: value})
+```
+
+#### 예시:
+```cypher
+CREATE (a:Person {name: 'Alice', age: 30})
+```
+이 쿼리는 `Person` 레이블을 가진 노드를 생성하고, 그 노드에 `name`과 `age`라는 속성(property)을 추가한다. 이 노드는 `Alice`라는 이름과 30세의 사람을 나타낸다.
+
+---
+
+### 2. **관계(Relationship) 생성**
+
+관계는 노드 간의 연결을 표현하며, 그래프에서 매우 중요한 역할을 한다. 각 관계는 방향을 가질 수 있으며, 관계에도 속성을 추가할 수 있다.
+
+**기본 구문**:
+```cypher
+CREATE (a)-[:RELATIONSHIP_TYPE {property: value}]->(b)
+```
+
+#### 예시:
+```cypher
+CREATE (a:Person {name: 'Alice'})-[:KNOWS {since: 2020}]->(b:Person {name: 'Bob'})
+```
+이 쿼리는 `Alice`와 `Bob`이라는 두 사람을 나타내는 노드를 생성하고, `Alice`가 `Bob`을 2020년부터 알고 있다는 `KNOWS` 관계를 생성한다.
+
+---
+
+### 3. **노드와 관계 동시에 생성**
+
+노드와 관계를 동시에 생성하는 것도 가능하다. 이 방법을 사용하면 데이터의 일관성을 유지하며 노드와 관계를 한 번에 만들 수 있다.
+
+#### 예시:
+```cypher
+CREATE (a:Person {name: 'Charlie'})-[:FRIENDS_WITH]->(b:Person {name: 'Dave'})
+```
+이 쿼리는 `Charlie`와 `Dave`라는 두 사람을 나타내는 노드와 그들이 `FRIENDS_WITH` 관계에 있다는 것을 동시에 생성한다.
+
+---
+
+### 4. **노드와 관계 쿼리 실행 후 결과 확인**
+
+`RETURN`을 사용해 쿼리 실행 후 생성된 노드와 관계를 확인할 수 있다.
+
+#### 예시:
+```cypher
+CREATE (a:Person {name: 'Eve'})-[:WORKS_WITH]->(b:Person {name: 'Frank'})
+RETURN a, b
+```
+이 쿼리는 `Eve`와 `Frank`라는 두 노드를 생성하고, 그들이 `WORKS_WITH` 관계에 있음을 나타내며, 마지막으로 생성된 노드를 반환한다.
+
+---
+
+### 요약 표
+
+| **기능**           | **구문**                                              | **예시**                                                 |
+|-------------------|-----------------------------------------------------|----------------------------------------------------------|
+| **노드 생성**       | `CREATE (n:Label {property: value})`                | `CREATE (a:Person {name: 'Alice', age: 30})`             |
+| **관계 생성**      | `CREATE (a)-[:RELATIONSHIP_TYPE {property: value}]->(b)` | `CREATE (a)-[:KNOWS {since: 2020}]->(b)`                 |
+| **동시 생성**       | 노드와 관계를 동시에 생성                           | `CREATE (a)-[:FRIENDS_WITH]->(b)`                        |
+| **결과 반환**       | `RETURN`으로 생성된 데이터 확인                     | `RETURN a, b`                                            |
+
+
+---
+
+### 1. **MATCH (데이터 조회)**
+
+`MATCH`는 Cypher 쿼리에서 데이터를 검색하는 데 사용된다. 이는 SQL의 `SELECT`와 유사하며, 그래프에서 특정 패턴을 찾아 해당 노드 또는 관계를 반환한다.
+
+**기본 구문**:
+```cypher
+MATCH (n:Label {property: value})
+RETURN n
+```
+
+#### 예시:
+```cypher
+MATCH (p:Person {name: 'Alice'})
+RETURN p
+```
+이 쿼리는 `Person` 레이블을 가진 노드 중에서 `name`이 'Alice'인 노드를 검색하여 반환한다.
+
+---
+
+### 2. **MATCH와 관계 조회**
+
+관계까지 포함하여 데이터를 조회할 수 있다. 노드 간의 관계를 통해 복잡한 패턴을 검색할 때 유용하다.
+
+#### 예시:
+```cypher
+MATCH (a:Person)-[:KNOWS]->(b:Person)
+RETURN a, b
+```
+이 쿼리는 `Person` 레이블을 가진 두 노드 사이에 `KNOWS` 관계가 있는 패턴을 찾아서 두 노드를 반환한다.
+
+---
+
+### 3. **SET (데이터 수정)**
+
+`SET`은 노드나 관계의 속성을 수정하거나, 새로운 속성을 추가하는 데 사용된다. 이는 SQL의 `UPDATE`와 유사하다.
+
+**기본 구문**:
+```cypher
+MATCH (n:Label {property: value})
+SET n.newProperty = newValue
+RETURN n
+```
+
+#### 예시:
+```cypher
+MATCH (p:Person {name: 'Alice'})
+SET p.age = 31
+RETURN p
+```
+이 쿼리는 `name`이 'Alice'인 `Person` 노드를 찾아 그 노드의 `age` 속성을 31로 업데이트한다.
+
+---
+
+### 4. **노드에 새로운 속성 추가**
+
+`SET`을 사용해 기존 노드에 새로운 속성을 추가할 수도 있다.
+
+#### 예시:
+```cypher
+MATCH (p:Person {name: 'Bob'})
+SET p.city = 'New York'
+RETURN p
+```
+이 쿼리는 `Bob`이라는 이름을 가진 노드에 `city` 속성을 추가하고, 그 값을 'New York'으로 설정한다.
+
+---
+
+### 5. **관계 속성 업데이트**
+
+`SET`은 노드뿐만 아니라 관계의 속성도 업데이트할 수 있다.
+
+#### 예시:
+```cypher
+MATCH (a:Person {name: 'Alice'})-[r:KNOWS]->(b:Person {name: 'Bob'})
+SET r.since = 2019
+RETURN a, b, r
+```
+이 쿼리는 `Alice`와 `Bob` 사이의 `KNOWS` 관계에서 `since` 속성을 2019년으로 업데이트한다.
+
+---
+
+### 요약 표
+
+| **기능**               | **구문**                                               | **예시**                                                   |
+|-----------------------|------------------------------------------------------|------------------------------------------------------------|
+| **데이터 조회 (MATCH)** | `MATCH (n:Label {property: value}) RETURN n`          | `MATCH (p:Person {name: 'Alice'}) RETURN p`                 |
+| **관계 조회 (MATCH)**  | `MATCH (a)-[r:RELATIONSHIP_TYPE]->(b) RETURN a, b`    | `MATCH (a)-[:KNOWS]->(b) RETURN a, b`                      |
+| **데이터 수정 (SET)**   | `MATCH (n:Label {property: value}) SET n.prop = val` | `MATCH (p:Person {name: 'Alice'}) SET p.age = 31 RETURN p`  |
+| **새 속성 추가 (SET)**  | `MATCH (n:Label {property: value}) SET n.newProp = x` | `MATCH (p:Person {name: 'Bob'}) SET p.city = 'New York'`    |
+| **관계 수정 (SET)**     | `MATCH (a)-[r:RELATIONSHIP_TYPE]->(b) SET r.prop = x`| `MATCH (a)-[r:KNOWS]->(b) SET r.since = 2019 RETURN r`     |
+
+---
+
+
+참고: [Neo4j Cypher 공식 문서 - MATCH 및 SET](https://neo4j.com/docs/cypher-manual/current/clauses/)
 
 ## 4. [Neo4j’s Architecture and How it Works](#neo4js-architecture-and-how-it-works) 
