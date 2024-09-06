@@ -1,6 +1,6 @@
 # Table of Contents
 
-* [💻Home](💻Home.md)
+* [💻 Home](💻Home.md)
   1. [What Is GraphDB?](What-Is-GraphDB.md)
   2. [What Are the Benefits of Using GraphDB?](What-Are-the-Benefits-of-Using-GraphDB.md)
   3. [GraphDB Characteristics](GraphDB-Characteristics.md)
