@@ -1,12 +1,12 @@
 # Table of Contents
 
-* [Home](#home)
+* [💻Home](#home)
   * [What Is GraphDB?](#what-is-graphdb)
   * [What Are the Benefits of Using GraphDB?](#what-are-the-benefits-of-using-graphdb)
   * [GraphDB Characteristics](#graphdb-characteristics)
   * [RDBMS vs GraphDB](#rdbms-vs-graphdb)
   * [How Does GraphDB Work?](#how-does-graphdb-work)
-* [Dgraph](#dgraph)
+* [💻Dgraph](#dgraph)
   * [What Is Dgraph?](#what-is-dgraph)
   * [Comparing Dgraph with Traditional Databases](#comparing-dgraph-with-traditional-databases)
   * [Dgraph Architecture](#dgraph-architecture)
