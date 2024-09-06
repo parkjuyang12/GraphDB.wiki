@@ -71,4 +71,4 @@
   2. [Comparing GraphQL with REST API](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-GraphQL#2-comparing-graphql-with-rest-api)
   3. [GraphQL Structure](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-GraphQL#3-graphql-structure)
   4. [How to Use GraphQL](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-GraphQL#4-how-to-use-graphql)
-  5. [GraphQL vs Neo4j](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-GraphQL#5-graphql-vs-neo4j)
+
