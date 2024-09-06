@@ -1,5 +1,3 @@
-네, Neo4j의 페이지 링크를 수정해 드리겠습니다. 링크가 올바르게 클릭 가능하도록 조정하겠습니다. 아래는 수정된 Table of Contents입니다:
-
 ### 📑 Table of Contents
 
 * [💻 Home](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Home)
@@ -37,7 +35,7 @@
      - [Dgraph](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Dgraph#2-dgraph)
      - [Apollo](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Dgraph#3-apollo)
      - [Relay](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Dgraph#4-relay)
-     - [결론] (https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Dgraph#5-%EA%B2%B0%EB%A1%A0-%EB%B0%8F-%EB%AF%B8%EB%9E%98-%EC%A0%84%EB%A7%9D)
+     - [결론](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Dgraph#%EA%B2%B0%EB%A1%A0)
 
 * [💻 Neo4j](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Neo4j)
   1. [What Is Neo4j?](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Neo4j#1-what-is-neo4j)
