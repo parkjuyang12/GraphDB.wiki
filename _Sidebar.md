@@ -37,9 +37,7 @@
      - [Dgraph](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Dgraph#2-dgraph)
      - [Apollo](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Dgraph#3-apollo)
      - [Relay](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Dgraph#4-relay)
-     - [결론
-
- 및 미래 전망](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Dgraph#5-%EA%B2%B0%EB%A1%A0-%EB%B0%8F-%EB%AF%B8%EB%9E%98-%EC%A0%84%EB%A7%9D)
+     - [결론] (https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Dgraph#5-%EA%B2%B0%EB%A1%A0-%EB%B0%8F-%EB%AF%B8%EB%9E%98-%EC%A0%84%EB%A7%9D)
 
 * [💻 Neo4j](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Neo4j)
   1. [What Is Neo4j?](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Neo4j#1-what-is-neo4j)
