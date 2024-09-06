@@ -8,7 +8,7 @@
 4. [RDBMS vs GraphDB](#rdbms-vs-graphdb)
 5. [How Does GraphDB Work?](#how-does-graphdb-work)
 
-작성자: DataStreams 소속 박주양
+작성자: DataStreams 소속 박주양   
 <이 문서는 DataStreams의 소속 유급으로 작성하였으며, 무단 복제 및 배포를 금지합니다.>
 
 
