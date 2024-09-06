@@ -9,9 +9,9 @@
   6. [저작권 및 라이센스](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Home#%EC%A0%80%EC%9E%91%EA%B6%8C-%EB%B0%8F-%EB%9D%BC%EC%9D%B4%EC%84%BC%EC%8A%A4)
 
 * [💻 Dgraph](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Dgraph)
-  1. [What Is Dgraph?](https://github.com/parkjuyang12/GraphDB/wiki/What-Is-Dgraph)
-  2. [Comparing Dgraph with Traditional Databases](https://github.com/parkjuyang12/GraphDB/wiki/Comparing-Dgraph-with-Traditional-Databases)
-     - [데이터 모델](https://github.com/parkjuyang12/GraphDB/wiki/Data-Model)
+  1. [What Is Dgraph?](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Dgraph#1-what-is-dgraph)
+  2. [Comparing Dgraph with Traditional Databases](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Dgraph#2-comparing-dgraph-with-traditional-databases)
+     - [데이터 모델](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Dgraph#1-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8D%B8)
      - [데이터 쿼리](https://github.com/parkjuyang12/GraphDB/wiki/Data-Query)
      - [확장성](https://github.com/parkjuyang12/GraphDB/wiki/Scalability)
      - [성능](https://github.com/parkjuyang12/GraphDB/wiki/Performance)
