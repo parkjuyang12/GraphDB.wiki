@@ -2,11 +2,13 @@
 <img src="https://github.com/user-attachments/assets/5f34f3b0-0616-4ffa-b0af-befd9df6bf8a" alt="image" width="600" height="300"/>
 
 
-1. [What Is GraphDB?](#what-is-graphdb)
-2. [What Are the Benefits of Using GraphDB?](#what-are-the-benefits-of-using-graphdb)
-3. [GraphDB Characteristics](#graphdb-characteristics)
-4. [RDBMS vs GraphDB](#rdbms-vs-graphdb)
-5. [How Does GraphDB Work?](#how-does-graphdb-work)
+ 1. [What Is GraphDB?](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Home#1what-is-graphdb)
+  2. [What Are the Benefits of Using GraphDB?](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Home#what-are-the-benefits-of-using-graphdb)
+  3. [GraphDB Characteristics](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Home#3graphdb-characteristics)
+  4. [RDBMS vs GraphDB](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Home#4rdbms-vs-graphdb)
+  5. [How Does GraphDB Work?](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Home#5how-does-graphdb-work)
+  6. [저작권 및 라이센스](https://github.com/parkjuyang12/GraphDB/wiki/%F0%9F%92%BB-Home#%EC%A0%80%EC%9E%91%EA%B6%8C-%EB%B0%8F-%EB%9D%BC%EC%9D%B4%EC%84%BC%EC%8A%A4)
+
 
 
 
