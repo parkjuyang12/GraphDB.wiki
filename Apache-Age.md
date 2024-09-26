@@ -8,6 +8,8 @@
 3. [Apache AGE 아키텍처](#apache-age-아키텍처)
 4. [Apache AGE 사용 방법](#apache-age-사용-방법)
 5. [Apache AGE와 다른 그래프 데이터베이스 비교](#apache-age와-다른-그래프-데이터베이스-비교)
+6. [PostgreSQL에서 Apache AGE를 사용한 그래프 저장 방식](#postgresql에서-apache=age를-사용한-그래프-저장-방식)
+
 
 ---
 
@@ -154,6 +156,105 @@ $$) AS (a_name agtype, e_since agtype, b_name agtype);
   - **Neo4j**: 그래프 데이터 전용 데이터베이스로, 관계형 데이터베이스와 별도로 운영된다.
 
 ---
+
+
+
+## 6. [PostgreSQL에서 Apache AGE를 사용한 그래프 저장 방식](#postgresql에서-apache=age를-사용한-그래프-저장-방식)
+
+
+Apache AGE로 그래프를 생성하면 PostgreSQL 내에서 네임스페이스가 생성된다. 이는 MySQL의 데이터베이스와 유사한 개념이다. 각 그래프는 네임스페이스 안에서 관리되며, 그래프의 정점(Vertex)과 에지(Edge)를 저장하는 부모 테이블들이 자동으로 생성된다.
+
+#### 1. 그래프 생성
+```sql
+SELECT create_graph('new_graph');
+```
+이 쿼리로 `new_graph`라는 네임스페이스가 만들어지며, 그래프가 관리될 공간이 생성된다.
+
+#### 2. 네임스페이스 확인
+```sql
+SELECT * FROM ag_catalog.ag_graph;
+```
+이 쿼리로 현재 생성된 모든 그래프를 조회할 수 있다.
+
+| name      | namespace |
+|-----------|-----------|
+| new_graph | new_graph |
+
+#### 3. 부모 테이블 생성
+그래프를 생성하면 자동으로 두 개의 부모 테이블이 만들어진다. 하나는 정점을 저장하는 테이블(`_ag_label_vertex`), 다른 하나는 에지를 저장하는 테이블(`_ag_label_edge`)이다.
+
+```sql
+SELECT * FROM ag_catalog.ag_label;
+```
+| name             | graph  | id  | kind | relation                  | seq_name                |
+|------------------|--------|-----|------|---------------------------|-------------------------|
+| _ag_label_vertex | 68484  | 1   | v    | new_graph._ag_label_vertex | _ag_label_vertex_id_seq |
+| _ag_label_edge   | 68484  | 2   | e    | new_graph._ag_label_edge   | _ag_label_edge_id_seq   |
+
+#### 4. 정점 레이블 생성
+```sql
+SELECT create_vlabel('new_graph', 'Person');
+```
+이 쿼리로 `Person`이라는 새로운 정점 레이블이 생성된다.
+
+| name             | graph   | id  | kind | relation           | seq_name         |
+|------------------|---------|-----|------|--------------------|------------------|
+| Person           | 68484   |  3  | v    | new_graph."Person"  | Person_id_seq     |
+
+#### 5. 정점 및 에지 생성
+Cypher 쿼리를 사용해 두 개의 정점과 하나의 에지를 생성할 수 있다.
+```sql
+SELECT * FROM cypher('new_graph', $$
+CREATE (:Person {name: 'Daedalus'})-[:FATHER_OF]->(:Person {name: 'Icarus'})
+$$) AS (a agtype);
+```
+
+생성된 정점과 에지 정보는 위에서 설명한 부모 테이블에 저장된다.
+
+#### 6. 저장 구조 조회
+```sql
+SELECT * FROM ag_catalog.ag_label;
+```
+| name             | graph   | id  | kind | relation               | seq_name         |
+|------------------|---------|-----|------|------------------------|------------------|
+| _ag_label_vertex | 68484   | 1   | v    | new_graph._ag_label_vertex | _ag_label_vertex_id_seq |
+| _ag_label_edge   | 68484   | 2   | e    | new_graph._ag_label_edge   | _ag_label_edge_id_seq   |
+| Person           | 68484   | 3   | v    | new_graph."Person"      | Person_id_seq     |
+| FATHER_OF        | 68484   | 4   | e    | new_graph."FATHER_OF"   | FATHER_OF_id_seq  |
+
+이를 통해 그래프의 정점과 에지 레이블이 각각 어떻게 PostgreSQL에 저장되는지 확인할 수 있다.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## 저작권 및 라이센스
 
