@@ -224,6 +224,13 @@ SELECT * FROM ag_catalog.ag_label;
 
 이를 통해 그래프의 정점과 에지 레이블이 각각 어떻게 PostgreSQL에 저장되는지 확인할 수 있다.
 
+## [7. Graph Visualization Tool for AGE](#graph-visualization-tool-for-age)
+
+Apache AGE Viewer는 Apache AGE를 위한 데이터 시각화 및 탐색 도구이다. 이 웹 기반 도구는 사용자가 복잡한 그래프 쿼리를 입력하고 결과를 그래프와 테이블 형식으로 탐색할 수 있게 한다. 다양한 그래프 알고리즘을 통해 데이터를 시각화하고 분석할 수 있으며, 여러 관계형 데이터베이스를 지원하는 그래프 데이터 관리 플랫폼으로 발전 중이다. 아래 GIF는 AGE Viewer의 사용 예시를 보여준다:
+
+![AGE Visualization GIF](https://github.com/apache/age/blob/master/img/agce.gif)
+
+Apache AGE 설치 후 이 도구를 활용해 시각화 기능을 사용할 수 있다.
 
 
 
